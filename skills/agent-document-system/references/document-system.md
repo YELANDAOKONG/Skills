@@ -25,6 +25,20 @@ missing documents as explicit gaps with the question each one would answer. A
 standalone `AGENTS.md` that pretends to be the whole system either duplicates
 everything or omits the boundaries that prevent bad changes.
 
+## Contents
+
+- `AGENTS.md`
+- `BUSINESS.md`
+- `ARCHITECTURE.md`
+- `STANDARDS.md`
+- `README.md`
+- Optional documents: `REQUIREMENTS.md`, `COMPATIBILITY.md`, `SECURITY.md`
+- `docs/<topic>.md` and `docs/decisions/`
+- Other document types
+- Placement rules
+- Length and splitting
+- Maintenance
+
 ## AGENTS.md
 
 **Question:** What must an agent do before touching this repository?
@@ -50,14 +64,14 @@ rules that are too dangerous to bury.
 5. **Change rules.** What requires asking first, where extension points live,
    what must not be bypassed, and what must never be written to source, logs,
    or commits.
-6. **Verification.** The narrowest useful command during development, and the
-   full command before handoff. Include platform constraints that affect the
-   commands.
+6. **Verification.** The commands that must pass before handoff, and any
+   narrower check the project defines for iteration. Include platform
+   constraints that affect the commands.
 
 ### Rules
 
 - Keep it short enough to read in one pass. A repository with only two documents
-  may need less.
+  may need fewer lines.
 - Do not copy the architecture or the full feature list. Link to it.
 - Put the most dangerous constraints first, before routine process.
 - Every invariant must have teeth: a reviewer or a test can tell whether it was
@@ -66,7 +80,7 @@ rules that are too dangerous to bury.
 ### Hosts and nested scopes
 
 - The root `AGENTS.md` is canonical. Every other host-specific instruction file
-  points at it and adds nothing that belongs in it.
+  defaults to a pointer and adds nothing that belongs in the root file.
 - Claude Code reads `CLAUDE.md`, not `AGENTS.md`. Give `CLAUDE.md` the canonical
   content through an import (`@AGENTS.md`) or a symlink. Do not maintain a
   second copy.

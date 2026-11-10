@@ -8,6 +8,19 @@ Templates are starting points, not a length requirement. A small repository may
 need only a few sentences per section. Do not invent content to fill a heading;
 remove the heading and say why the topic does not apply.
 
+## Contents
+
+- `AGENTS.md`
+- `BUSINESS.md`
+- `ARCHITECTURE.md`
+- `STANDARDS.md`
+- `README.md`
+- `REQUIREMENTS.md`
+- `COMPATIBILITY.md`
+- `SECURITY.md`
+- `docs/<topic>.md`
+- After using a template
+
 ## AGENTS.md
 
 ````markdown
