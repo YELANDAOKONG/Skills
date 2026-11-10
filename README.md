@@ -1,7 +1,7 @@
 # Skills
 
-Agent skills for coding work: repository documentation, C# conventions, .NET
-layout, commit hygiene, and language-agnostic standards.
+Agent skills for coding work: repository documentation, UI quality, C#
+conventions, .NET layout, commit hygiene, and language-agnostic standards.
 
 ## Skills
 
@@ -10,6 +10,7 @@ layout, commit hygiene, and language-agnostic standards.
 | `agent-document-system` | Build the documentation layer behind a repository: `AGENTS.md`, `README.md`, and the product, architecture, and engineering-standards documents that keep agents consistent. |
 | `csharp-clean-code` | Write and review C# for readability: namespaces, naming, pattern matching, nullability, async, and comments. |
 | `csharp-code-organization` | Organize .NET solutions, projects, folders, files, namespaces, and test placement. |
+| `generic-design` | Block generic, task-completion UI: user-centered brief, native platform components, real states, official guidance, and a review gate. |
 | `git-commit` | Group a change into commits and write Conventional Commits messages. |
 | `universal-coding-standards` | Apply language-agnostic rules for dependencies, security, runtime text, clarity, and safe coding habits. |
 
