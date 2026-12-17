@@ -25,9 +25,27 @@ Minimal is not the same as unfinished. A sparse screen still needs hierarchy,
 real states, and one obvious next action. A screen that only proves the ticket
 was attempted does not pass.
 
+## Choose the size of the change
+
+| Request | Start here |
+| --- | --- |
+| Fix a label, spacing or color | Match the adjacent component, make the edit and check its rendered size. |
+| Change a control | Inspect its current inputs, state and callbacks. Check affected states and focus. |
+| Build a screen or flow | Identify the user, primary action, platform and success result from the request and nearby screens. Sketch the shortest path internally, then implement it. |
+| Review a UI | Walk the task and report the failing step, user impact and specific fix. |
+
+Use existing design tokens and components first, then platform controls. Follow
+the requested visual direction. When unspecified, reuse the surrounding design
+or the platform defaults. Check official guidance for uncertain platform behavior.
+Ask only if an unresolved product choice changes what the user can do.
+
+The full brief and review below apply to new screens and flows. For a local
+edit use only the relevant checks. Existing screens and platform defaults
+resolve routine choices.
+
 ## The gate
 
-Before UI code, these must be true. If one cannot be answered, ask.
+Before UI code, these must be true. Use the repository and request first. Ask only about unresolved product choices.
 
 1. A named user and one primary task.
 2. A target platform and input model.
@@ -145,6 +163,19 @@ A screen is not done until it survives:
 
 If a state is out of scope, say so. Silence is how broken screens ship.
 
+For a save form, for example:
+
+| State | What the user sees and can do |
+| --- | --- |
+| Editing | Enter values and see which fields are required. |
+| Invalid | Find the field, understand the correction and keep other values. |
+| Saving | See progress and avoid submitting twice. |
+| Failed | Keep input, see a useful reason and retry. |
+| Saved | See the saved result and continue. |
+
+Apply states that can actually occur. For a list distinguish loading, no data,
+no search matches and failed loading. Give each a useful next action.
+
 ## Review before handoff
 
 Run this against the built screen, not the intention:
@@ -166,7 +197,7 @@ without a product decision, ask the user.
 
 ## Ask instead of inventing
 
-Stop and ask when the answer changes the interface:
+Check these questions against the request, existing screens and platform guidance. Ask only when an unresolved answer materially changes the task:
 
 - who the user is, or what the primary task is;
 - the platform and input model, when more than one is plausible;

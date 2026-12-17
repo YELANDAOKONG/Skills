@@ -8,11 +8,14 @@ conventions, .NET layout, commit hygiene, and language-agnostic standards.
 | Skill | Use it for |
 | :--- | :--- |
 | `agent-document-system` | Build the documentation layer behind a repository: `AGENTS.md`, `README.md`, and the product, architecture, and engineering-standards documents that keep agents consistent. |
+| `breaking-change-policy` | Decide when to replace an interface directly and when to preserve existing consumers or data. |
 | `csharp-clean-code` | Write and review C# for readability: namespaces, naming, pattern matching, nullability, async, and comments. |
 | `csharp-code-organization` | Organize .NET solutions, projects, folders, files, namespaces, and test placement. |
-| `generic-design` | Block generic, task-completion UI: user-centered brief, native platform components, real states, official guidance, and a review gate. |
-| `git-commit` | Group a change into commits and write Conventional Commits messages. |
+| `generic-design` | Match UI work to the size of the change and verify interaction states and recovery. |
+| `git-commit` | Draft a message, commit a selection or split changes while preserving unrelated edits. |
 | `universal-coding-standards` | Apply language-agnostic rules for dependencies, security, runtime text, clarity, and safe coding habits. |
+
+[Compare model behavior with and without each skill](EVALUATION.md).
 
 ## Install
 

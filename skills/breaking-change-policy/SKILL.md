@@ -7,6 +7,19 @@ description: Decide when to make a direct breaking change and when to preserve a
 
 Use one design by default when the affected surface has no compatibility baseline. Preserve established contracts by default. Follow the user's instructions and applicable project policy in either case.
 
+## Choose a path
+
+| Evidence | Next action |
+| --- | --- |
+| Explicit policy or authorization covers this exact change | Apply it and verify affected consumers. |
+| Only local callers and disposable fixtures, no commitments | Update them together in place. |
+| Existing clients, retained data or published behavior | Preserve the contract unless a break is authorized. |
+| Unknown consumers | Check exports, release notes, readers and integration fixtures. A local search cannot rule out external users. |
+
+Verify the observable result. For a preserved contract run an old request or
+saved fixture against the new implementation. For an authorized replacement
+check the new behavior and search for stale callers. Include defaults and errors.
+
 ## Check the affected contract
 
 Before changing the design, check the user's instructions and the applicable project documentation for compatibility, versioning, and migration rules. Follow clear instructions and do not ask for permission already granted. If applicable instructions conflict and the intended outcome is unclear, ask about the specific conflict.

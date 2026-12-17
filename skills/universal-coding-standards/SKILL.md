@@ -16,6 +16,47 @@ or **Recommended** (strongly encouraged; exceptions need justification).
 
 ---
 
+## Implementation workflow
+
+### Find the behavior
+
+- Translate the request into one observable result. For a bug, identify the
+  input, actual result and expected result. Reproduce it or write a failing test.
+- Read required instructions. Search for the exact message, symbol or setting.
+  Follow one caller to the code that decides the result. Find its closest test.
+- For a new feature, find one working sibling and trace it from entry to test.
+  Reuse its conventions. Do this work directly without a planning document.
+
+### Decide and edit
+
+| Situation | Action |
+| --- | --- |
+| Routine local choice | Match the closest working example and proceed. |
+| Several implementations give the same result | Choose the simplest one that fits the existing owner. |
+| Missing product decision changes the result | Check docs, tests and callers. Ask one specific question only if still unresolved. Continue independent work. |
+| Need a library | Check the manifest and standard library. Use an available implementation. Follow dependency policy and existing authorization for changes. |
+| Unfamiliar API | Check the installed version, signatures and official examples before calling it. |
+
+Change the code that owns the decision. Search for consumers of changed
+contracts, including readers of stored data and protocol adapters. Update affected
+callers, fixtures and docs together. Add abstractions for actual shared behavior.
+Keep unrelated cleanup and user edits out of the change.
+
+Use project terminology and localization. Default to plain English diagnostics
+and match the surrounding UI language. Keep secrets out of source, logs, examples
+and reports. Use test values. Preserve comments that explain intent and correct
+ones made stale by the edit.
+
+### Prove the result
+
+Run the closest test first, then the repository's required checks. On failure,
+read the first relevant error, fix its cause and rerun. Inspect the final diff.
+Report the observable change, checks run and any remaining failure or untested path.
+
+Example: a saved timeout of zero becomes the default after restart. Trace save
+and load, test zero and missing separately, fix the reader if it treats zero as
+missing, then verify both cases through a round trip.
+
 ## 1. Communication & Runtime Text
 
 ### 1.1 Developer-Visible Text MUST Be Plain English (Mandatory)
@@ -150,7 +191,7 @@ api_key = os.environ["API_KEY"]
 api_key = secret_manager.get("stripe/api_key")
 
 # Incorrect: hard-coded
-api_key = "sk_live_4eC39HqLyjWDarjtT1zdp7dc"
+api_key = "example-only-placeholder"
 ```
 
 When generating example code, use placeholder values like `"your-api-key-here"`
@@ -159,7 +200,7 @@ or environment variable references. Never use real credentials, even as examples
 ### 3.3 Ask When Uncertain (Mandatory)
 
 When business logic, architectural decisions, requirements, or intended behavior
-are unclear, STOP and ask the user. Never guess. Incorrect assumptions about
+are unclear, inspect tests, callers and project decisions first. Ask only when a consequential choice remains unresolved. Incorrect assumptions about
 business rules cause bugs that are disproportionately expensive to fix later.
 
 This applies especially to:
@@ -330,7 +371,7 @@ Check in order:
 3. Library availability verified in project manifest before use?
 4. No destructive commands executed?
 5. Secrets absent from source code, logs, and comments?
-6. Uncertain requirements clarified with user (not guessed)?
+6. Uncertain requirements resolved from evidence or clarified with the user?
 7. Existing code of same type studied before writing?
 8. Project conventions followed (naming, structure, patterns)?
 9. Existing comments preserved? Stale/ghost comments (describing removed logic) updated or removed?

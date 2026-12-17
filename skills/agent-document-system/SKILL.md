@@ -83,7 +83,7 @@ package gets its own `AGENTS.md` only when its rules genuinely differ, and its
 detail goes in `docs/<package>.md`. Do not build a second full set per package
 unless the packages are separate products.
 
-Keep one fact in one file. When a fact seems to belong in two places, choose the
+Keep one authoritative definition per fact. Link short entry-point summaries to that definition. When a fact seems to belong in two places, choose the
 authoritative home and link from the other. `references/document-system.md` has
 the section-by-section contract and the placement table.
 
@@ -178,8 +178,7 @@ conditional document when neither evidence nor the user can fill it.
    that the core files cannot hold without becoming unfocused.
 
 If an existing file already owns a fact (`docs/architecture.md`,
-`CONTRIBUTING`, an existing `AGENTS.md`), ask whether to reuse it or migrate it
-to the standard name, and default to reuse. Never create a parallel document
+`CONTRIBUTING`, an existing `AGENTS.md`), reuse it unless a migration was requested. Never create a parallel document
 that states the same facts.
 
 ### Step 4: Make status explicit
@@ -238,6 +237,31 @@ interview into a requirements workshop. Use this sequence:
 A complete draft with honest open questions is more useful than a polished draft
 that invents scope. The first review pass is where the user corrects product and
 architecture decisions; the documents should make those corrections cheap.
+
+## Make the entry cheap to follow
+
+Put global requirements first. For larger systems add a table mapping a concrete
+change to the smallest relevant sections, affected consumers and checks.
+Preserve mandatory reading unless changing it is part of the assignment.
+Use real paths and commands from the repository. Example for a multi-client app:
+
+| When changing | Read and trace | Verify |
+| --- | --- | --- |
+| A session event | Event definition, HTTP writer and editor adapter | Both adapter coverage suites and a payload test |
+| Terminal cursor movement | Input handler and display layout | Cursor tests including wrapped input |
+
+Trace the changed value from producer to consumers. Include persisted readers,
+configuration and public docs when affected. For each important constraint name
+the existing test, compiler check or manual observation that detects a violation.
+Label suggested checks as proposals. Keep required final checks visible.
+
+## Check before handing off
+
+Walk one local task and one cross-component task when applicable. Can a fresh
+agent find the owner, forbidden direction, affected files and verification
+without guessing? Resolve links, confirm commands and compare repeated summaries
+against their definitions. Remove stale instructions supported by contrary
+evidence, preserving explicit owner decisions. Report unverified claims.
 
 ## Quality gate
 
